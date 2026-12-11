@@ -1,0 +1,738 @@
+<!-- HTML header for doxygen 1.8.18-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Renga STDL v4.4: Двумерное моделирование">
+<title>Renga STDL: Двумерное моделирование</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link rel="icon" href="favicon.ico" type="image/x-icon"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() {
+    if ($('.searchresults').length > 0) { searchBox.DOMSearchField().focus(); }
+  });
+</script>
+<link rel="search" href="search_opensearch.php?v=opensearch.xml" type="application/opensearchdescription+xml" title="Renga STDL"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="renga_api.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="clipboard.js"></script>
+</head>
+<body>
+<div id="top" style="background-color: #cbd2db;"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table style="padding: 10px;">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="RengaSTDL_logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectnumber">
+   v4.4
+   </div>
+  </td>
+   <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+          <div class="left">
+            <form id="FSearchBox" action="search.html" method="get">
+              <span id="MSearchSelectExt" class="search-icon"></span>
+              <input type="text" id="MSearchField" name="query" value="" placeholder="Поиск" size="20" accesskey="S" 
+                     onfocus="searchBox.OnSearchFieldFocus(true)" 
+                     onblur="searchBox.OnSearchFieldFocus(false)"/>
+            </form>
+          </div><div class="right"></div>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('group___two-dimensional.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Классы</a> &#124;
+<a href="#enum-members">Перечисления</a> &#124;
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Двумерное моделирование </div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:CircularProfile" id="r_CircularProfile"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_circular_profile.html">CircularProfile</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Круглый профиль.  <a href="struct_circular_profile.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:RectangularProfile" id="r_RectangularProfile"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_rectangular_profile.html">RectangularProfile</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Прямоугольный профиль.  <a href="struct_rectangular_profile.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:EllipticalProfile" id="r_EllipticalProfile"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_elliptical_profile.html">EllipticalProfile</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Эллиптический профиль.  <a href="struct_elliptical_profile.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:BoundingRect" id="r_BoundingRect"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bounding_rect.html">BoundingRect</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Габаритный прямоугольник.  <a href="class_bounding_rect.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Curve2D" id="r_Curve2D"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_curve2_d.html">Curve2D</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Кривая в двумерном пространстве.  <a href="class_curve2_d.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:FillArea" id="r_FillArea"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_fill_area.html">FillArea</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Область заливки.  <a href="class_fill_area.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:GeometrySet2D" id="r_GeometrySet2D"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_geometry_set2_d.html">GeometrySet2D</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Набор геометрических примитивов, который может включать двумерные кривые и заливки.  <a href="class_geometry_set2_d.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Matrix2D" id="r_Matrix2D"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_matrix2_d.html">Matrix2D</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Матрица преобразования в двумерном пространстве.  <a href="class_matrix2_d.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Point2D" id="r_Point2D"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_point2_d.html">Point2D</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Точка в двумерном пространстве.  <a href="class_point2_d.html#details">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:gaa0ef7ea054c4725fe01aa96594d57bea" id="r_gaa0ef7ea054c4725fe01aa96594d57bea"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#gaa0ef7ea054c4725fe01aa96594d57bea">CoordinateSystem2D</a> { <a class="el" href="#ggaa0ef7ea054c4725fe01aa96594d57beaaee69cb7798900c68e7ce6a21b3b022dc">Cartesian</a>
+, <a class="el" href="#ggaa0ef7ea054c4725fe01aa96594d57beaa51f76399f41548c0b34986de388a0146">Polar</a>
+ }</td></tr>
+<tr class="memdesc:gaa0ef7ea054c4725fe01aa96594d57bea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Тип системы координат в двухмерном пространстве.  <a href="#gaa0ef7ea054c4725fe01aa96594d57bea">Подробнее...</a><br /></td></tr>
+<tr class="memitem:ga4c3d74eaeb02ebf3f0e44651b9c77581" id="r_ga4c3d74eaeb02ebf3f0e44651b9c77581"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga4c3d74eaeb02ebf3f0e44651b9c77581">Placement2DAxis</a> { <a class="el" href="#gga4c3d74eaeb02ebf3f0e44651b9c77581a18f7ff70f8b2a0c7663ff2126669c76e">AxisX</a>
+, <a class="el" href="#gga4c3d74eaeb02ebf3f0e44651b9c77581a568fa7f1d6f873981baf5473716bf7ba">AxisY</a>
+ }</td></tr>
+<tr class="memdesc:ga4c3d74eaeb02ebf3f0e44651b9c77581"><td class="mdescLeft">&#160;</td><td class="mdescRight">Перечисление определяет одну из осей двумерной системы координат.  <a href="#ga4c3d74eaeb02ebf3f0e44651b9c77581">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:gacc012aeef5eb50df053a90ab7422796c" id="r_gacc012aeef5eb50df053a90ab7422796c"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#gacc012aeef5eb50df053a90ab7422796c">CreateLineSegment2D</a> (<a class="el" href="class_point2_d.html">Point2D</a> startPoint, <a class="el" href="class_point2_d.html">Point2D</a> endPoint)</td></tr>
+<tr class="memdesc:gacc012aeef5eb50df053a90ab7422796c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт отрезок по двум точкам.  <br /></td></tr>
+<tr class="memitem:ga9d6e956b31abfe2d59cbc84064a20e17" id="r_ga9d6e956b31abfe2d59cbc84064a20e17"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga9d6e956b31abfe2d59cbc84064a20e17">CreateArc2DByThreePoints</a> (<a class="el" href="class_point2_d.html">Point2D</a> startPoint, <a class="el" href="class_point2_d.html">Point2D</a> intermediatePoint, <a class="el" href="class_point2_d.html">Point2D</a> endPoint)</td></tr>
+<tr class="memdesc:ga9d6e956b31abfe2d59cbc84064a20e17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт дугу окружности из startPoint к endPoint через intermediatePoint.  <br /></td></tr>
+<tr class="memitem:ga7f326a5265f5d31f5074777e80a9cf1d" id="r_ga7f326a5265f5d31f5074777e80a9cf1d"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga7f326a5265f5d31f5074777e80a9cf1d">CreateArc2DByCenterStartEndPoints</a> (<a class="el" href="class_point2_d.html">Point2D</a> centerPoint, <a class="el" href="class_point2_d.html">Point2D</a> startPoint, <a class="el" href="class_point2_d.html">Point2D</a> endPoint, boolean clockwise)</td></tr>
+<tr class="memdesc:ga7f326a5265f5d31f5074777e80a9cf1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт дугу окружности по центру, начальной и конечной точкам.  <br /></td></tr>
+<tr class="memitem:gab1466429a5ecfbb62632bcfa69ccaaa1" id="r_gab1466429a5ecfbb62632bcfa69ccaaa1"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab1466429a5ecfbb62632bcfa69ccaaa1">CreateCircle2D</a> (<a class="el" href="class_point2_d.html">Point2D</a> center, number radius)</td></tr>
+<tr class="memdesc:gab1466429a5ecfbb62632bcfa69ccaaa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт окружность.  <br /></td></tr>
+<tr class="memitem:ga85de401e4b06838cce3df4f2ee83ca25" id="r_ga85de401e4b06838cce3df4f2ee83ca25"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga85de401e4b06838cce3df4f2ee83ca25">CreateRectangle2D</a> (<a class="el" href="class_point2_d.html">Point2D</a> center, double angle, number width, number height)</td></tr>
+<tr class="memdesc:ga85de401e4b06838cce3df4f2ee83ca25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт прямоугольник в виде составной кривой из четырёх отрезков.  <br /></td></tr>
+<tr class="memitem:gaed608dd82de7de02b3e050084b0a87c9" id="r_gaed608dd82de7de02b3e050084b0a87c9"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaed608dd82de7de02b3e050084b0a87c9">CreateEllipse2D</a> (<a class="el" href="class_point2_d.html">Point2D</a> center, number angle, number radiusAlongXAxis, number radiusAlongYAxis)</td></tr>
+<tr class="memdesc:gaed608dd82de7de02b3e050084b0a87c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт эллипс.  <br /></td></tr>
+<tr class="memitem:gab3b73abae5cb2ed824aef10d00be5132" id="r_gab3b73abae5cb2ed824aef10d00be5132"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab3b73abae5cb2ed824aef10d00be5132">CreateEllipticalArc2DByCenterStartEndPoints</a> (<a class="el" href="class_point2_d.html">Point2D</a> center, number angle, number radiusAlongXAxis, number radiusAlongYAxis, <a class="el" href="class_point2_d.html">Point2D</a> startPoint, <a class="el" href="class_point2_d.html">Point2D</a> endPoint, boolean clockwise)</td></tr>
+<tr class="memdesc:gab3b73abae5cb2ed824aef10d00be5132"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт эллиптическую дугу.  <br /></td></tr>
+<tr class="memitem:gaa6028e40b07136091c3c42928a8e6edc" id="r_gaa6028e40b07136091c3c42928a8e6edc"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaa6028e40b07136091c3c42928a8e6edc">CreatePolyline2D</a> (table points)</td></tr>
+<tr class="memdesc:gaa6028e40b07136091c3c42928a8e6edc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт составную кривую из отрезков по точкам.  <br /></td></tr>
+<tr class="memitem:ga59d0fda66e5a0dffc336db61fd7952d2" id="r_ga59d0fda66e5a0dffc336db61fd7952d2"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga59d0fda66e5a0dffc336db61fd7952d2">CreateParametricCurve2D</a> (string xFunction, string yFunction, <a class="el" href="#gaa0ef7ea054c4725fe01aa96594d57bea">CoordinateSystem2D</a> coordinateSystem, number tStart, number tEnd)</td></tr>
+<tr class="memdesc:ga59d0fda66e5a0dffc336db61fd7952d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт кривую, описываемую параметрическими функциями.  <br /></td></tr>
+<tr class="memitem:ga95e32913b65f08035ecc21946be94f2e" id="r_ga95e32913b65f08035ecc21946be94f2e"><td class="memItemLeft">table&#160;</td><td class="memItemRight"><a class="el" href="#ga95e32913b65f08035ecc21946be94f2e">IntersectCurves2D</a> (<a class="el" href="class_curve2_d.html">Curve2D</a> curve1, <a class="el" href="class_curve2_d.html">Curve2D</a> curve2, boolean includeTouch)</td></tr>
+<tr class="memdesc:ga95e32913b65f08035ecc21946be94f2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Находит точки пересечения двух двумерных кривых.  <br /></td></tr>
+<tr class="memitem:gae88452d7481d6ca9ee8b33147b0f40c8" id="r_gae88452d7481d6ca9ee8b33147b0f40c8"><td class="memItemLeft">nil&#160;</td><td class="memItemRight"><a class="el" href="#gae88452d7481d6ca9ee8b33147b0f40c8">FilletCornerAfterSegment2D</a> (<a class="el" href="class_curve2_d.html">Curve2D</a> curve, number segmentIndex, number radius)</td></tr>
+<tr class="memdesc:gae88452d7481d6ca9ee8b33147b0f40c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Скругляет угол между сегментом составной кривой с номером 'segmentIndex' и следующим сегментом.  <br /></td></tr>
+<tr class="memitem:ga249b3d5c16a0d819242e79c3b751f23d" id="r_ga249b3d5c16a0d819242e79c3b751f23d"><td class="memItemLeft">nil&#160;</td><td class="memItemRight"><a class="el" href="#ga249b3d5c16a0d819242e79c3b751f23d">FilletCorners2D</a> (<a class="el" href="class_curve2_d.html">Curve2D</a> curve, number radius)</td></tr>
+<tr class="memdesc:ga249b3d5c16a0d819242e79c3b751f23d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Скругляет углы составной кривой.  <br /></td></tr>
+<tr class="memitem:gae41bb7f15bb63deeba3e99c793d54885" id="r_gae41bb7f15bb63deeba3e99c793d54885"><td class="memItemLeft"><a class="el" href="class_curve2_d.html">Curve2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#gae41bb7f15bb63deeba3e99c793d54885">CreateCompositeCurve2D</a> (table curves)</td></tr>
+<tr class="memdesc:gae41bb7f15bb63deeba3e99c793d54885"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт составную кривую. Начало каждой кривой должно совпадать с концом предыдущей.  <br /></td></tr>
+<tr class="memitem:gaab8e11e2822f50945892bafa05b61028" id="r_gaab8e11e2822f50945892bafa05b61028"><td class="memItemLeft">table&#160;</td><td class="memItemRight"><a class="el" href="#gaab8e11e2822f50945892bafa05b61028">ClipCurvesByRegions</a> (table curves, table regions, boolean invertRegions, boolean cutOnCurve)</td></tr>
+<tr class="memdesc:gaab8e11e2822f50945892bafa05b61028"><td class="mdescLeft">&#160;</td><td class="mdescRight">Обрезает кривые регионами.  <br /></td></tr>
+</table>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Перечисления</h2>
+<a id="gaa0ef7ea054c4725fe01aa96594d57bea" name="gaa0ef7ea054c4725fe01aa96594d57bea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa0ef7ea054c4725fe01aa96594d57bea">&#9670;&#160;</a></span>CoordinateSystem2D</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#gaa0ef7ea054c4725fe01aa96594d57bea">CoordinateSystem2D</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Тип системы координат в двухмерном пространстве. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="ggaa0ef7ea054c4725fe01aa96594d57beaaee69cb7798900c68e7ce6a21b3b022dc" name="ggaa0ef7ea054c4725fe01aa96594d57beaaee69cb7798900c68e7ce6a21b3b022dc"></a>Cartesian&#160;</td><td class="fielddoc"><p>Декартова система координат. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa0ef7ea054c4725fe01aa96594d57beaa51f76399f41548c0b34986de388a0146" name="ggaa0ef7ea054c4725fe01aa96594d57beaa51f76399f41548c0b34986de388a0146"></a>Polar&#160;</td><td class="fielddoc"><p>Полярная система координат. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga4c3d74eaeb02ebf3f0e44651b9c77581" name="ga4c3d74eaeb02ebf3f0e44651b9c77581"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4c3d74eaeb02ebf3f0e44651b9c77581">&#9670;&#160;</a></span>Placement2DAxis</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga4c3d74eaeb02ebf3f0e44651b9c77581">Placement2DAxis</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Перечисление определяет одну из осей двумерной системы координат. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="gga4c3d74eaeb02ebf3f0e44651b9c77581a18f7ff70f8b2a0c7663ff2126669c76e" name="gga4c3d74eaeb02ebf3f0e44651b9c77581a18f7ff70f8b2a0c7663ff2126669c76e"></a>AxisX&#160;</td><td class="fielddoc"><p>Ось X. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4c3d74eaeb02ebf3f0e44651b9c77581a568fa7f1d6f873981baf5473716bf7ba" name="gga4c3d74eaeb02ebf3f0e44651b9c77581a568fa7f1d6f873981baf5473716bf7ba"></a>AxisY&#160;</td><td class="fielddoc"><p>Ось Y. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="gaab8e11e2822f50945892bafa05b61028" name="gaab8e11e2822f50945892bafa05b61028"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaab8e11e2822f50945892bafa05b61028">&#9670;&#160;</a></span>ClipCurvesByRegions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">table ClipCurvesByRegions </td>
+          <td>(</td>
+          <td class="paramtype">table</td>          <td class="paramname"><span class="paramname"><em>curves</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">table</td>          <td class="paramname"><span class="paramname"><em>regions</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>invertRegions</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>cutOnCurve</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Обрезает кривые регионами. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">curves</td><td>Кривые, которые необходимо обрезать. </td></tr>
+    <tr><td class="paramname">regions</td><td>Регионы, представленные областью заливки <span class="tt"><a class="el" href="class_fill_area.html" title="Область заливки.">FillArea</a></span>, по которым обрезать кривые. </td></tr>
+    <tr><td class="paramname">invertRegions</td><td>Инвертировать регионы. </td></tr>
+    <tr><td class="paramname">cutOnCurve</td><td>Если false, не удаляются части кривой, совпадающие с участками границы. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga7f326a5265f5d31f5074777e80a9cf1d" name="ga7f326a5265f5d31f5074777e80a9cf1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7f326a5265f5d31f5074777e80a9cf1d">&#9670;&#160;</a></span>CreateArc2DByCenterStartEndPoints()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreateArc2DByCenterStartEndPoints </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>centerPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>startPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>endPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>clockwise</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт дугу окружности по центру, начальной и конечной точкам. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">centerPoint</td><td>Центр дуги. </td></tr>
+    <tr><td class="paramname">startPoint</td><td>Точка начала дуги. Определяет радиус.</td></tr>
+    <tr><td class="paramname">endPoint</td><td>Точка конца дуги.</td></tr>
+    <tr><td class="paramname">clockwise</td><td>Направление дуги. true – по часовой, false – против часовой. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga9d6e956b31abfe2d59cbc84064a20e17" name="ga9d6e956b31abfe2d59cbc84064a20e17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9d6e956b31abfe2d59cbc84064a20e17">&#9670;&#160;</a></span>CreateArc2DByThreePoints()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreateArc2DByThreePoints </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>startPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>intermediatePoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>endPoint</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт дугу окружности из startPoint к endPoint через intermediatePoint. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">startPoint</td><td>Точка начала дуги. </td></tr>
+    <tr><td class="paramname">intermediatePoint</td><td>Точка, лежащая на дуге. </td></tr>
+    <tr><td class="paramname">endPoint</td><td>Точка конца дуги. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab1466429a5ecfbb62632bcfa69ccaaa1" name="gab1466429a5ecfbb62632bcfa69ccaaa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab1466429a5ecfbb62632bcfa69ccaaa1">&#9670;&#160;</a></span>CreateCircle2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreateCircle2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>center</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>radius</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт окружность. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">center</td><td>Центр окружности. </td></tr>
+    <tr><td class="paramname">radius</td><td>Радиус. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae41bb7f15bb63deeba3e99c793d54885" name="gae41bb7f15bb63deeba3e99c793d54885"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae41bb7f15bb63deeba3e99c793d54885">&#9670;&#160;</a></span>CreateCompositeCurve2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreateCompositeCurve2D </td>
+          <td>(</td>
+          <td class="paramtype">table</td>          <td class="paramname"><span class="paramname"><em>curves</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт составную кривую. Начало каждой кривой должно совпадать с концом предыдущей. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">curves</td><td>Список кривых (<span class="tt"><a class="el" href="class_curve2_d.html" title="Кривая в двумерном пространстве.">Curve2D</a></span>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaed608dd82de7de02b3e050084b0a87c9" name="gaed608dd82de7de02b3e050084b0a87c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaed608dd82de7de02b3e050084b0a87c9">&#9670;&#160;</a></span>CreateEllipse2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreateEllipse2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>center</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>angle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>radiusAlongXAxis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>radiusAlongYAxis</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт эллипс. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">center</td><td>Центр эллипса. </td></tr>
+    <tr><td class="paramname">angle</td><td>Угол вращения против часовой стрелки относительно центра, в радианах.</td></tr>
+    <tr><td class="paramname">radiusAlongXAxis</td><td>Радиус полуоси вдоль оси X.</td></tr>
+    <tr><td class="paramname">radiusAlongYAxis</td><td>Радиус полуоси вдоль оси Y. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab3b73abae5cb2ed824aef10d00be5132" name="gab3b73abae5cb2ed824aef10d00be5132"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab3b73abae5cb2ed824aef10d00be5132">&#9670;&#160;</a></span>CreateEllipticalArc2DByCenterStartEndPoints()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreateEllipticalArc2DByCenterStartEndPoints </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>center</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>angle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>radiusAlongXAxis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>radiusAlongYAxis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>startPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>endPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>clockwise</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт эллиптическую дугу. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">center</td><td>Центр эллипса. </td></tr>
+    <tr><td class="paramname">angle</td><td>Угол вращения против часовой стрелки относительно центра, в радианах.</td></tr>
+    <tr><td class="paramname">radiusAlongXAxis</td><td>Радиус полуоси вдоль оси X.</td></tr>
+    <tr><td class="paramname">radiusAlongYAxis</td><td>Радиус полуоси вдоль оси Y.</td></tr>
+    <tr><td class="paramname">startPoint</td><td>Точка начала дуги. </td></tr>
+    <tr><td class="paramname">endPoint</td><td>Точка конца дуги. </td></tr>
+    <tr><td class="paramname">clockwise</td><td>Направление дуги. true - по часовой, false - против часовой. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacc012aeef5eb50df053a90ab7422796c" name="gacc012aeef5eb50df053a90ab7422796c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacc012aeef5eb50df053a90ab7422796c">&#9670;&#160;</a></span>CreateLineSegment2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreateLineSegment2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>startPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>endPoint</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт отрезок по двум точкам. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">startPoint</td><td>Точка начала отрезка.</td></tr>
+    <tr><td class="paramname">endPoint</td><td>Точка конца отрезка. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga59d0fda66e5a0dffc336db61fd7952d2" name="ga59d0fda66e5a0dffc336db61fd7952d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga59d0fda66e5a0dffc336db61fd7952d2">&#9670;&#160;</a></span>CreateParametricCurve2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreateParametricCurve2D </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>xFunction</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>yFunction</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#gaa0ef7ea054c4725fe01aa96594d57bea">CoordinateSystem2D</a></td>          <td class="paramname"><span class="paramname"><em>coordinateSystem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>tStart</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>tEnd</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт кривую, описываемую параметрическими функциями. </p>
+<p>Эта функция создает кривую, описываемую с помощью параметрических функций xFunction и yFunction. Тип системы координат (декартова, полярная) указывается в параметре coordinateSystem. Для определения области параметра кривой используются начальное значение tStart и конечное значение tEnd.</p>
+<p>Параметрические функции xFunction(t) и yFunction(t) представляют собой скалярные функции, зависящие от общего параметра t, и задаются в виде <a class="el" href="expressions.html" title="Как составить символьное выражение">символьных выражений</a>.</p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">xFunction</td><td>Выражение, описывающее зависимость X-координаты от параметра.</td></tr>
+    <tr><td class="paramname">yFunction</td><td>Выражение, описывающее зависимость Y-координаты от параметра.</td></tr>
+    <tr><td class="paramname">coordinateSystem</td><td>Система координат.</td></tr>
+    <tr><td class="paramname">tStart</td><td>Минимальное значение параметра. </td></tr>
+    <tr><td class="paramname">tEnd</td><td>Максимальное значение параметра. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa6028e40b07136091c3c42928a8e6edc" name="gaa6028e40b07136091c3c42928a8e6edc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa6028e40b07136091c3c42928a8e6edc">&#9670;&#160;</a></span>CreatePolyline2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreatePolyline2D </td>
+          <td>(</td>
+          <td class="paramtype">table</td>          <td class="paramname"><span class="paramname"><em>points</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт составную кривую из отрезков по точкам. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">points</td><td>Список точек (<span class="tt"><a class="el" href="class_point2_d.html" title="Точка в двумерном пространстве.">Point2D</a></span>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga85de401e4b06838cce3df4f2ee83ca25" name="ga85de401e4b06838cce3df4f2ee83ca25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga85de401e4b06838cce3df4f2ee83ca25">&#9670;&#160;</a></span>CreateRectangle2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_curve2_d.html">Curve2D</a> CreateRectangle2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_point2_d.html">Point2D</a></td>          <td class="paramname"><span class="paramname"><em>center</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>angle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт прямоугольник в виде составной кривой из четырёх отрезков. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">center</td><td>Центр прямоугольника. </td></tr>
+    <tr><td class="paramname">angle</td><td>Угол поворота против часовой стрелки относительно центра, в радианах.</td></tr>
+    <tr><td class="paramname">width</td><td>Ширина. </td></tr>
+    <tr><td class="paramname">height</td><td>Высота. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae88452d7481d6ca9ee8b33147b0f40c8" name="gae88452d7481d6ca9ee8b33147b0f40c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae88452d7481d6ca9ee8b33147b0f40c8">&#9670;&#160;</a></span>FilletCornerAfterSegment2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">nil FilletCornerAfterSegment2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_curve2_d.html">Curve2D</a></td>          <td class="paramname"><span class="paramname"><em>curve</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>segmentIndex</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>radius</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Скругляет угол между сегментом составной кривой с номером 'segmentIndex' и следующим сегментом. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">curve</td><td>Составная кривая, углы которой необходимо скруглить. </td></tr>
+    <tr><td class="paramname">segmentIndex</td><td>Индекс первого сегмента составной кривой, 1 &lt;= segmentIndex &lt; N-1, где N - количество сегментов в составной кривой.</td></tr>
+    <tr><td class="paramname">radius</td><td>Радиус скругления. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga249b3d5c16a0d819242e79c3b751f23d" name="ga249b3d5c16a0d819242e79c3b751f23d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga249b3d5c16a0d819242e79c3b751f23d">&#9670;&#160;</a></span>FilletCorners2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">nil FilletCorners2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_curve2_d.html">Curve2D</a></td>          <td class="paramname"><span class="paramname"><em>curve</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">number</td>          <td class="paramname"><span class="paramname"><em>radius</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Скругляет углы составной кривой. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">curve</td><td>Составная кривая, углы которой необходимо скруглить. </td></tr>
+    <tr><td class="paramname">radius</td><td>Радиус скругления. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga95e32913b65f08035ecc21946be94f2e" name="ga95e32913b65f08035ecc21946be94f2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga95e32913b65f08035ecc21946be94f2e">&#9670;&#160;</a></span>IntersectCurves2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">table IntersectCurves2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_curve2_d.html">Curve2D</a></td>          <td class="paramname"><span class="paramname"><em>curve1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_curve2_d.html">Curve2D</a></td>          <td class="paramname"><span class="paramname"><em>curve2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>includeTouch</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Находит точки пересечения двух двумерных кривых. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">curve1</td><td>Первая кривая. </td></tr>
+    <tr><td class="paramname">curve2</td><td>Вторая кривая. </td></tr>
+    <tr><td class="paramname">includeTouch</td><td>Включать точки касания. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Список точек пересечения и/или касания. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen-->
+<!--BEGIN FOOTER-->
+<div id="nav-path" class="navpath">
+    <ul>
+      <li class="footer"><a href="https://help.rengabim.com/" target="blank">Renga</a> | <a href="https://github.com/RengaSoftware" target="blank">Renga Software on GitHub</a> | <a href="doxygen_crawl.html">Generated by </a><a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"></a> 1.16.1 </li>
+    </ul>
+</div>
+<!--END FOOTER-->
+<!-- end header part -->

@@ -1,0 +1,322 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:RengaStdlEditor.ViewModels"
+        xmlns:models="using:RengaStdlEditor.Models"
+        xmlns:controls="using:RengaStdlEditor.Controls"
+        xmlns:mx3d="https://schemas.eremexcontrols.net/avalonia/controls3d"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="760"
+        x:Class="RengaStdlEditor.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Редактор шаблонов Renga STDL"
+        Width="1200" Height="760"
+        MinWidth="960" MinHeight="640"
+        Background="#F7F8FA">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Window.KeyBindings>
+        <KeyBinding Gesture="V" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Select}"/>
+        <KeyBinding Gesture="L" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Line}"/>
+        <KeyBinding Gesture="R" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Rectangle}"/>
+        <KeyBinding Gesture="C" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Circle}"/>
+        <KeyBinding Gesture="A" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Arc}"/>
+    </Window.KeyBindings>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Classes="toolbar">
+            <Grid ColumnDefinitions="*,Auto">
+                <!-- Иконки продублированы Path: Avalonia не открывает SVG из Assets без отдельного пакета. -->
+                <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button Classes="tool" Classes.checked="{Binding IsSelectTool}"
+                            Command="{Binding SetToolCommand}"
+                            CommandParameter="{x:Static vm:DrawingTool.Select}">
+                        <StackPanel Spacing="4">
+                            <Path Width="18" Height="18" Stretch="Uniform" Fill="#1F2933"
+                                  Data="M4,2 L4,16 L7.5,12.2 L11.5,17 L13.2,16 L9.2,11.2 L14,10.6 Z"/>
+                            <TextBlock Text="Выбор" FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="tool" Classes.checked="{Binding IsLineTool}"
+                            Command="{Binding SetToolCommand}"
+                            CommandParameter="{x:Static vm:DrawingTool.Line}">
+                        <StackPanel Spacing="4">
+                            <Path Width="18" Height="18" Stretch="Uniform" Stroke="#1F2933" StrokeThickness="1.6"
+                                  Data="M3,15 L15,3"/>
+                            <TextBlock Text="Линия" FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="tool" Classes.checked="{Binding IsRectangleTool}"
+                            Command="{Binding SetToolCommand}"
+                            CommandParameter="{x:Static vm:DrawingTool.Rectangle}">
+                        <StackPanel Spacing="4">
+                            <Path Width="18" Height="18" Stretch="Uniform" Stroke="#1F2933" StrokeThickness="1.6"
+                                  Data="M3,3 H15 V15 H3 Z"/>
+                            <TextBlock Text="Прямоугольник" FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="tool" Classes.checked="{Binding IsCircleTool}"
+                            Command="{Binding SetToolCommand}"
+                            CommandParameter="{x:Static vm:DrawingTool.Circle}">
+                        <StackPanel Spacing="4">
+                            <Path Width="18" Height="18" Stretch="Uniform" Stroke="#1F2933" StrokeThickness="1.6"
+                                  Data="M9,2.5 A6.5,6.5 0 1 1 8.9,2.5"/>
+                            <TextBlock Text="Окружность" FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="tool" Classes.checked="{Binding IsArcTool}"
+                            Command="{Binding SetToolCommand}"
+                            CommandParameter="{x:Static vm:DrawingTool.Arc}">
+                        <StackPanel Spacing="4">
+                            <Path Width="18" Height="18" Stretch="Uniform" Stroke="#1F2933" StrokeThickness="1.6"
+                                  Data="M4,13 A7,7 0 0 1 14,6"/>
+                            <TextBlock Text="Дуга" FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <WrapPanel Margin="0,8,0,0">
+                    <Button Classes="tool compact" Classes.checked="{Binding IsBlockTool}" Content="Блок" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Block}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsCylinderTool}" Content="Цилиндр" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Cylinder}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsEllipticCylinderTool}" Content="Эллипс. цилиндр" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.EllipticCylinder}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsPrismTool}" Content="Призма" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Prism}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsSphereTool}" Content="Сфера" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Sphere}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsConeTool}" Content="Конус" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Cone}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsPyramidTool}" Content="Пирамида" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Pyramid}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsSweptDiskTool}" Content="Труба" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.SweptDisk}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsExtrudeTool}" Content="Выдавливание" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Extrude}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsLoftTool}" Content="По сечениям" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Loft}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsEvolveTool}" Content="Заметание" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Evolve}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsRevolveTool}" Content="Вращение" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Revolve}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsUniteTool}" Content="Объединение" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Unite}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsSubtractTool}" Content="Вычитание" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Subtract}"/>
+                    <Button Classes="tool compact" Classes.checked="{Binding IsIntersectTool}" Content="Пересечение" Command="{Binding SetToolCommand}" CommandParameter="{x:Static vm:DrawingTool.Intersect}"/>
+                </WrapPanel>
+                </StackPanel>
+                <Button Grid.Column="1" Classes="export" Content="Экспорт STDL"
+                        Command="{Binding ExportStdlCommand}"/>
+            </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Classes="statusbar">
+            <TextBlock Classes="status" Text="{Binding StatusText}"/>
+        </Border>
+
+        <Border DockPanel.Dock="Right" Width="300" Classes="side-panel">
+            <ScrollViewer>
+                <StackPanel Margin="16" Spacing="8">
+                    <TextBlock Classes="panel-title" Text="Свойства"/>
+                    <TextBlock Classes="hint"
+                               Text="План — оси X и Y, высота — Z. В окне Y направлена вверх. Левая кнопка в режиме выбора вращает вид, правая двигает, колесо масштабирует. Параметры у курсора: Tab и Enter."/>
+                    <TextBlock Text="Выберите фигуру на холсте" TextWrapping="Wrap" Foreground="#667085"
+                               IsVisible="{Binding HasSelection, Converter={StaticResource BoolToVisibility}, ConverterParameter=invert}"/>
+
+                    <StackPanel Spacing="8"
+                                IsVisible="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}">
+                        <ContentControl Content="{Binding SelectedShape}">
+                            <ContentControl.DataTemplates>
+                                <DataTemplate x:DataType="models:LineShape" DataType="models:LineShape">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
+                                                <TextBlock Classes="field-label" Text="X1"/>
+                                                <NumericUpDown Value="{Binding X1, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,8">
+                                                <TextBlock Classes="field-label" Text="Y1"/>
+                                                <NumericUpDown Value="{Binding Y1, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,0">
+                                                <TextBlock Classes="field-label" Text="X2"/>
+                                                <NumericUpDown Value="{Binding X2, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="1">
+                                                <TextBlock Classes="field-label" Text="Y2"/>
+                                                <NumericUpDown Value="{Binding Y2, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,8,8,0">
+                                                <TextBlock Classes="field-label" Text="Z1"/>
+                                                <NumericUpDown Value="{Binding Z1, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,8,0,0">
+                                                <TextBlock Classes="field-label" Text="Z2"/>
+                                                <NumericUpDown Value="{Binding Z2, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Classes="field-label" Text="Цвет линии"/>
+                                        <TextBox Text="{Binding StrokeColor}" PlaceholderText="#RRGGBB"/>
+                                        <TextBlock Classes="field-label" Text="Толщина"/>
+                                        <NumericUpDown Minimum="0.25" Increment="0.5"
+                                                       Value="{Binding StrokeThickness, Converter={StaticResource DoubleToDecimal}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                                <DataTemplate x:DataType="models:RectShape" DataType="models:RectShape">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
+                                                <TextBlock Classes="field-label" Text="X"/>
+                                                <NumericUpDown Value="{Binding X, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,8">
+                                                <TextBlock Classes="field-label" Text="Y"/>
+                                                <NumericUpDown Value="{Binding Y, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,0">
+                                                <TextBlock Classes="field-label" Text="Ширина"/>
+                                                <NumericUpDown Minimum="0" Value="{Binding Width, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="1">
+                                                <TextBlock Classes="field-label" Text="Высота"/>
+                                                <NumericUpDown Minimum="0" Value="{Binding Height, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Classes="field-label" Text="Цвет линии"/>
+                                        <TextBox Text="{Binding StrokeColor}" PlaceholderText="#RRGGBB"/>
+                                        <TextBlock Classes="field-label" Text="Толщина"/>
+                                        <NumericUpDown Minimum="0.25" Increment="0.5"
+                                                       Value="{Binding StrokeThickness, Converter={StaticResource DoubleToDecimal}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                                <DataTemplate x:DataType="models:CircleShape" DataType="models:CircleShape">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
+                                                <TextBlock Classes="field-label" Text="Центр X"/>
+                                                <NumericUpDown Value="{Binding CenterX, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,8">
+                                                <TextBlock Classes="field-label" Text="Центр Y"/>
+                                                <NumericUpDown Value="{Binding CenterY, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+                                                <TextBlock Classes="field-label" Text="Радиус"/>
+                                                <NumericUpDown Minimum="0" Value="{Binding Radius, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Classes="field-label" Text="Цвет линии"/>
+                                        <TextBox Text="{Binding StrokeColor}" PlaceholderText="#RRGGBB"/>
+                                        <TextBlock Classes="field-label" Text="Толщина"/>
+                                        <NumericUpDown Minimum="0.25" Increment="0.5"
+                                                       Value="{Binding StrokeThickness, Converter={StaticResource DoubleToDecimal}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                                <DataTemplate x:DataType="models:ArcShape" DataType="models:ArcShape">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
+                                                <TextBlock Classes="field-label" Text="Центр X"/>
+                                                <NumericUpDown Value="{Binding CenterX, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,8">
+                                                <TextBlock Classes="field-label" Text="Центр Y"/>
+                                                <NumericUpDown Value="{Binding CenterY, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,8">
+                                                <TextBlock Classes="field-label" Text="Радиус"/>
+                                                <NumericUpDown Minimum="0" Value="{Binding Radius, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,8,0">
+                                                <TextBlock Classes="field-label" Text="Начальный угол"/>
+                                                <NumericUpDown Value="{Binding StartAngle, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="1">
+                                                <TextBlock Classes="field-label" Text="Конечный угол"/>
+                                                <NumericUpDown Value="{Binding EndAngle, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Classes="field-label" Text="Цвет линии"/>
+                                        <TextBox Text="{Binding StrokeColor}" PlaceholderText="#RRGGBB"/>
+                                        <TextBlock Classes="field-label" Text="Толщина"/>
+                                        <NumericUpDown Minimum="0.25" Increment="0.5"
+                                                       Value="{Binding StrokeThickness, Converter={StaticResource DoubleToDecimal}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                                <DataTemplate x:DataType="models:SolidShape" DataType="models:SolidShape">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
+                                                <TextBlock Classes="field-label" Text="X"/>
+                                                <NumericUpDown Value="{Binding X, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,8">
+                                                <TextBlock Classes="field-label" Text="Y"/>
+                                                <NumericUpDown Value="{Binding Y, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,8">
+                                                <TextBlock Classes="field-label" Text="Ширина"/>
+                                                <NumericUpDown Value="{Binding Width, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,8">
+                                                <TextBlock Classes="field-label" Text="Глубина"/>
+                                                <NumericUpDown Value="{Binding Depth, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,8,8">
+                                                <TextBlock Classes="field-label" Text="Высота"/>
+                                                <NumericUpDown Minimum="0" Value="{Binding Height, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,8">
+                                                <TextBlock Classes="field-label" Text="Радиус"/>
+                                                <NumericUpDown Minimum="0" Value="{Binding Radius, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,8,0">
+                                                <TextBlock Classes="field-label" Text="Радиус 2"/>
+                                                <NumericUpDown Minimum="0" Value="{Binding Radius2, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="3" Grid.Column="1">
+                                                <TextBlock Classes="field-label" Text="Угол, °"/>
+                                                <NumericUpDown Value="{Binding Angle, Converter={StaticResource DoubleToDecimal}}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Classes="field-label" Text="Цвет линии"/>
+                                        <TextBox Text="{Binding StrokeColor}" PlaceholderText="#RRGGBB"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ContentControl.DataTemplates>
+                        </ContentControl>
+                        <Button Content="Удалить" Command="{Binding DeleteSelectedCommand}" HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Grid>
+            <mx3d:Graphics3DControl x:Name="Viewport" ShowAxes="True" ShowGrid="True" CoordinateSystem="RightHanded">
+                <mx3d:Graphics3DControl.Camera>
+                    <mx3d:IsometricCamera DefaultCameraPosition="IsoXYZ"/>
+                </mx3d:Graphics3DControl.Camera>
+                <mx3d:Graphics3DControl.Gizmo>
+                    <mx3d:Gizmo/>
+                </mx3d:Graphics3DControl.Gizmo>
+            </mx3d:Graphics3DControl>
+            <Border x:Name="DynamicInput" Classes="dynamic-input" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    IsVisible="{Binding ShowDynamicInput}">
+                <StackPanel Spacing="6">
+                    <TextBlock Classes="dynamic-caption" Text="{Binding DynamicCaption}"/>
+                    <ItemsControl ItemsSource="{Binding DynamicFields}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="6"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DynamicField">
+                                <StackPanel MinWidth="84" Spacing="2">
+                                    <TextBlock Classes="field-label" Text="{Binding Label}"/>
+                                    <TextBox Text="{Binding Text}" Padding="6,4" FontSize="13"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,195 @@
+<!-- HTML header for doxygen 1.8.18-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Renga STDL v4.4: Как составить символьное выражение">
+<title>Renga STDL: Как составить символьное выражение</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link rel="icon" href="favicon.ico" type="image/x-icon"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() {
+    if ($('.searchresults').length > 0) { searchBox.DOMSearchField().focus(); }
+  });
+</script>
+<link rel="search" href="search_opensearch.php?v=opensearch.xml" type="application/opensearchdescription+xml" title="Renga STDL"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="renga_api.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="clipboard.js"></script>
+</head>
+<body>
+<div id="top" style="background-color: #cbd2db;"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table style="padding: 10px;">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="RengaSTDL_logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectnumber">
+   v4.4
+   </div>
+  </td>
+   <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+          <div class="left">
+            <form id="FSearchBox" action="search.html" method="get">
+              <span id="MSearchSelectExt" class="search-icon"></span>
+              <input type="text" id="MSearchField" name="query" value="" placeholder="Поиск" size="20" accesskey="S" 
+                     onfocus="searchBox.OnSearchFieldFocus(true)" 
+                     onblur="searchBox.OnSearchFieldFocus(false)"/>
+            </form>
+          </div><div class="right"></div>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('expressions.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<div><div class="header">
+  <div class="headertitle"><div class="title">Как составить символьное выражение </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__pages_2_ru_28__expressions"></a></p>
+<p>Если для описания шаблона стиля необходима параметрическая кривая, то её можно создать с помощью символьных выражений, например:</p>
+<div class="fragment"><div class="line">local function_x = <span class="stringliteral">&quot;sin(t)&quot;</span></div>
+<div class="line">local function_y = <span class="stringliteral">&quot;cos(t)&quot;</span></div>
+<div class="line"><a class="code hl_function" href="group___two-dimensional.html#ga59d0fda66e5a0dffc336db61fd7952d2">CreateParametricCurve2D</a>(function_x, function_y, <a class="code hl_enumeration" href="group___two-dimensional.html#gaa0ef7ea054c4725fe01aa96594d57bea">CoordinateSystem2D</a>.Cartesian, 0, 2 * math.pi)</div>
+<div class="ttc" id="agroup___two-dimensional_html_ga59d0fda66e5a0dffc336db61fd7952d2"><div class="ttname"><a href="group___two-dimensional.html#ga59d0fda66e5a0dffc336db61fd7952d2">CreateParametricCurve2D</a></div><div class="ttdeci">Curve2D CreateParametricCurve2D(string xFunction, string yFunction, CoordinateSystem2D coordinateSystem, number tStart, number tEnd)</div><div class="ttdoc">Создаёт кривую, описываемую параметрическими функциями.</div></div>
+<div class="ttc" id="agroup___two-dimensional_html_gaa0ef7ea054c4725fe01aa96594d57bea"><div class="ttname"><a href="group___two-dimensional.html#gaa0ef7ea054c4725fe01aa96594d57bea">CoordinateSystem2D</a></div><div class="ttdeci">CoordinateSystem2D</div><div class="ttdoc">Тип системы координат в двухмерном пространстве.</div><div class="ttdef"><b>Определения</b> CoordinateSystem2D.h:26</div></div>
+</div><!-- fragment --><p>Для составления символьного выражения в Renga STDL можно использовать основные математические операции, функции и константы.</p>
+<p>Операции, которые могут быть выполнены над переменными, константами и функциями, в символьных выражениях:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Операция  </th><th class="markdownTableHeadNone">Описание  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">+</span>  </td><td class="markdownTableBodyNone">сложение  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">-</span>  </td><td class="markdownTableBodyNone">вычитание  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">*</span>  </td><td class="markdownTableBodyNone">умножение  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/</span>  </td><td class="markdownTableBodyNone">деление  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">^</span>  </td><td class="markdownTableBodyNone">возведение в степень  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">-</span>  </td><td class="markdownTableBodyNone">унарный минус  </td></tr>
+</table>
+<p>Математические функции, которые можно использовать при составлении символьных выражений:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Функция  </th><th class="markdownTableHeadNone">Описание  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">sin  </td><td class="markdownTableBodyNone">синус с аргументом в радианах  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">cos  </td><td class="markdownTableBodyNone">косинус с аргументом в радианах  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">tan  </td><td class="markdownTableBodyNone">тангенс с аргументом в радианах  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">sind  </td><td class="markdownTableBodyNone">синус с аргументом в градусах  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">cosd  </td><td class="markdownTableBodyNone">косинус с аргументом в градусах  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">tand  </td><td class="markdownTableBodyNone">тангенс с аргументом в градусах  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">asin  </td><td class="markdownTableBodyNone">арксинус с результатом в радианах  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">acos  </td><td class="markdownTableBodyNone">арккосинус с результатом в радианах  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">atan  </td><td class="markdownTableBodyNone">арктангенс с результатом в радианах  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">asind  </td><td class="markdownTableBodyNone">арксинус с результатом в градусах  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">acosd  </td><td class="markdownTableBodyNone">арккосинус с результатом в градусах  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">atand  </td><td class="markdownTableBodyNone">арктангенс с результатом в градусах  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">sqrt  </td><td class="markdownTableBodyNone">квадратный корень  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">exp  </td><td class="markdownTableBodyNone">экспонента  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ln  </td><td class="markdownTableBodyNone">натуральный логарифм  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">lg  </td><td class="markdownTableBodyNone">десятичный логарифм  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">deg  </td><td class="markdownTableBodyNone">функция конвертации радиан в градусы  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">rad  </td><td class="markdownTableBodyNone">функция конвертации градусов в радианы  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">abs  </td><td class="markdownTableBodyNone">модуль  </td></tr>
+</table>
+<p>В символьных выражениях числа могут быть представлены как неименованные константы, указанные в формате числа с плавающей точкой (последовательность цифр, разделенных точкой), либо как целые числа.</p>
+<p>В символьных выражениях также можно использовать следующие именованные константы:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Константа  </th><th class="markdownTableHeadNone">Описание  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">M_PI  </td><td class="markdownTableBodyNone">π - отношение длины окружности к диаметру  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">M_PI_2  </td><td class="markdownTableBodyNone">π / 2  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">M_PI_4  </td><td class="markdownTableBodyNone">π / 4  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">M_SQRT2  </td><td class="markdownTableBodyNone">√2  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">M_E  </td><td class="markdownTableBodyNone">e – экспонента  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">M_PHI  </td><td class="markdownTableBodyNone">φ – число золотого сечения  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">M_RADDEG  </td><td class="markdownTableBodyNone">180 / π – коэффициент перевода радиан в градусы  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">M_DEGRAD  </td><td class="markdownTableBodyNone">π / 180 – коэффициент перевода градусов в радианы  </td></tr>
+</table>
+<p>При создании символьных выражений учитывайте следующие ограничения:</p><ul>
+<li>Максимальная длина переменной – 512 символов.</li>
+<li>Максимальная длина выражения – 2048 символов.</li>
+<li>Операции интегрирования, дифференцирования и вычисления пределов функций не поддерживаются.</li>
+<li>Упрощение математических выражений, например, сокращение дробей, не поддерживается.</li>
+</ul>
+<p>Из-за этих ограничений правильные вычисления для аналитических выражений могут быть выполнены только для относительно простых математических выражений и функций. Например, вычисление значения выражения sin(t)/t в нуле может быть неточным. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen-->
+<!--BEGIN FOOTER-->
+<div id="nav-path" class="navpath">
+    <ul>
+      <li class="footer"><a href="https://help.rengabim.com/" target="blank">Renga</a> | <a href="https://github.com/RengaSoftware" target="blank">Renga Software on GitHub</a> | <a href="doxygen_crawl.html">Generated by </a><a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"></a> 1.16.1 </li>
+    </ul>
+</div>
+<!--END FOOTER-->
+<!-- end header part -->

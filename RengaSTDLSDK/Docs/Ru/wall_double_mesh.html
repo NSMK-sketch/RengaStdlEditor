@@ -1,0 +1,283 @@
+<!-- HTML header for doxygen 1.8.18-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Renga STDL v4.4: Шаблон стиля армирования стены">
+<title>Renga STDL: Шаблон стиля армирования стены</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link rel="icon" href="favicon.ico" type="image/x-icon"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() {
+    if ($('.searchresults').length > 0) { searchBox.DOMSearchField().focus(); }
+  });
+</script>
+<link rel="search" href="search_opensearch.php?v=opensearch.xml" type="application/opensearchdescription+xml" title="Renga STDL"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="renga_api.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="clipboard.js"></script>
+</head>
+<body>
+<div id="top" style="background-color: #cbd2db;"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table style="padding: 10px;">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="RengaSTDL_logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectnumber">
+   v4.4
+   </div>
+  </td>
+   <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+          <div class="left">
+            <form id="FSearchBox" action="search.html" method="get">
+              <span id="MSearchSelectExt" class="search-icon"></span>
+              <input type="text" id="MSearchField" name="query" value="" placeholder="Поиск" size="20" accesskey="S" 
+                     onfocus="searchBox.OnSearchFieldFocus(true)" 
+                     onblur="searchBox.OnSearchFieldFocus(false)"/>
+            </form>
+          </div><div class="right"></div>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('wall_double_mesh.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<div><div class="header">
+  <div class="headertitle"><div class="title">Шаблон стиля армирования стены </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__pages_2_ru_26__3__wall__double__mesh"></a></p>
+<p>Разберём создание шаблона <a href="https://help.rengabim.com/ru/index.htm#reinforcement_style.htm">стиля армирования</a> — <b>Две арматурные сетки с выпусками</b>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+Техническое задание</h1>
+<p>Перед созданием шаблона стиля рассмотрим техническое задание, по которому составим файл параметров в формате JSON и напишем скрипт на языке Lua.</p>
+<p><img src="WallDoubleMesh.jpg" alt="Чертёж двух арматурных сеток в стене" class="inline"/></p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Группа/Параметр  </th><th class="markdownTableHeadNone">Описание  </th><th class="markdownTableHeadNone">Тип параметра  </th><th class="markdownTableHeadNone">Значение по умолчанию  </th><th class="markdownTableHeadNone">Минимальное  </th><th class="markdownTableHeadNone">Максимальное  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>ClearCover</b>  </td><td class="markdownTableBodyNone">Защитный слой  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ClearCoverInner  </td><td class="markdownTableBodyNone">Внутренний  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">20  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">100  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ClearCoverOuter  </td><td class="markdownTableBodyNone">Наружный  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">20  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">100  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ClearCoverLeft  </td><td class="markdownTableBodyNone">Слева  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">20  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">100  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ClearCoverRight  </td><td class="markdownTableBodyNone">Справа  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">20  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">100  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ClearCoverTop  </td><td class="markdownTableBodyNone">Сверху  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">20  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">100  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ClearCoverBottom  </td><td class="markdownTableBodyNone">Снизу  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">20  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">100  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ClearCoverOpenings  </td><td class="markdownTableBodyNone">Для окон и дверей  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">25  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">100  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>LongitudinalRebar</b>  </td><td class="markdownTableBodyNone">Продольный стержень  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RebarStyleId  </td><td class="markdownTableBodyNone">Стиль  </td><td class="markdownTableBodyNone">Id  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Step  </td><td class="markdownTableBodyNone">Шаг  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">300  </td><td class="markdownTableBodyNone">50  </td><td class="markdownTableBodyNone">500  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>TransverseRebar</b>  </td><td class="markdownTableBodyNone">Поперечный стержень  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RebarStyleId  </td><td class="markdownTableBodyNone">Стиль  </td><td class="markdownTableBodyNone">Id  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Step  </td><td class="markdownTableBodyNone">Шаг  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">300  </td><td class="markdownTableBodyNone">50  </td><td class="markdownTableBodyNone">500  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Overhang</b>  </td><td class="markdownTableBodyNone">Выпуски  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UseHook  </td><td class="markdownTableBodyNone">Использовать крюк  </td><td class="markdownTableBodyNone">Boolean  </td><td class="markdownTableBodyNone">true  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">TopOverhang1  </td><td class="markdownTableBodyNone">Верхний выпуск 1  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">300  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">1000  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">TopOverhang2  </td><td class="markdownTableBodyNone">Верхний выпуск 2  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">600  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">1000  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">HookLength  </td><td class="markdownTableBodyNone">Длина крюка  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">150  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">500  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>CShapedFixator</b>  </td><td class="markdownTableBodyNone">С-образный хомут  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RebarStyleId  </td><td class="markdownTableBodyNone">Стиль хомута  </td><td class="markdownTableBodyNone">Id  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">LegLength  </td><td class="markdownTableBodyNone">Длина ножки  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">15  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">100  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">HorizontalStep  </td><td class="markdownTableBodyNone">Шаг по горизонтали (ячейки)  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">10  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">VerticalStep  </td><td class="markdownTableBodyNone">Шаг по вертикали (ячейки)  </td><td class="markdownTableBodyNone">Length  </td><td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">10  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UseChessOrder  </td><td class="markdownTableBodyNone">Шахматный порядок  </td><td class="markdownTableBodyNone">Boolean  </td><td class="markdownTableBodyNone">false  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+Описание параметров</h1>
+<p>По техническому заданию составляем файл параметров согласно структуре, описанной в разделе <a class="el" href="reinforcement_style.html" title="Шаблоны стилей армирования">Шаблоны стилей армирования</a>.</p>
+<p>Результат смотрите в <a href="https://github.com/RengaSoftware/StyleTemplateSamples/blob/master/WallDoubleMeshWithVerticalOverhangs/WallDoubleMeshWithVerticalOverhangs.json">файле описания параметров</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+Скрипт</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+Настройка отображения параметров в редакторе стилей армирования</h2>
+<p>Для управления параметрами стиля армирования используем <span class="tt">SetStyleParameterStates()</span>. В эту функцию передается экземпляр класса <a class="el" href="class_parameter_container.html" title="Контейнер параметров.">ParameterContainer()</a>, с помощью которого скрываем или показываем параметр HookLength в зависимости от значения параметра UseHook.</p>
+<div class="fragment"><div class="line">function SetStyleParameterStates(parameters)</div>
+<div class="line">    local values = parameters:GetParameterValues()</div>
+<div class="line"> </div>
+<div class="line">    -- Показывать или скрывать HookLength в зависимости от значения UseHook.</div>
+<div class="line">    parameters:GetParameter(<span class="stringliteral">&quot;Overhang&quot;</span>, <span class="stringliteral">&quot;HookLength&quot;</span>):SetVisible(values.Overhang.UseHook)</div>
+<div class="line">end</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+Создание армирования</h2>
+<p>Сетка должна состоять из ряда продольных стержней и ряда поперечных стержней, для каждого из которых пользователь будет задавать стиль армирования и шаг. Создадим функцию, которую будем применять для рядов:</p>
+<div class="fragment"><div class="line">function rebarRowParameters(group)</div>
+<div class="line">    local rebarStyleId = group.RebarStyleId</div>
+<div class="line">    local layout = <a class="code hl_struct" href="struct_rebar_row_edge_protection_layout.html">RebarRowEdgeProtectionLayout</a>(group.Step)</div>
+<div class="line">    return <a class="code hl_struct" href="struct_rebar_row_parameters.html">RebarRowParameters</a>(rebarStyleId, layout)</div>
+<div class="line">end</div>
+<div class="ttc" id="astruct_rebar_row_edge_protection_layout_html"><div class="ttname"><a href="struct_rebar_row_edge_protection_layout.html">RebarRowEdgeProtectionLayout</a></div><div class="ttdoc">Раскладка арматурных стержней с защитой граней.</div><div class="ttdef"><b>Определения</b> RebarRowEdgeProtectionLayout.h:16</div></div>
+<div class="ttc" id="astruct_rebar_row_parameters_html"><div class="ttname"><a href="struct_rebar_row_parameters.html">RebarRowParameters</a></div><div class="ttdoc">Параметры ряда арматурных стержней.</div><div class="ttdef"><b>Определения</b> RebarRowParameters.h:26</div></div>
+</div><!-- fragment --><p>Поперечные стержни должны быть с выпусками наверх, с возможностью указания их длины и опцией использования крюка. Создадим функцию для указания правил выпусков с помощью конструктора <a class="el" href="struct_rebar_overhang_parameters.html" title="Параметры выпуска арматурного стержня.">RebarOverhangParameters</a>:</p>
+<div class="fragment"><div class="line">function createOverhangRules(styleParameters, hookAngle)</div>
+<div class="line">    local overhangValues = {</div>
+<div class="line">        styleParameters.Overhang.TopOverhang1,</div>
+<div class="line">        styleParameters.Overhang.TopOverhang2</div>
+<div class="line">    }</div>
+<div class="line">    </div>
+<div class="line">    -- Если пользователь будет использовать крюк</div>
+<div class="line">    <span class="keywordflow">if</span> styleParameters.Overhang.UseHook then</div>
+<div class="line">        local hook = <a class="code hl_struct" href="struct_rebar_hook_parameters.html">RebarHookParameters</a>(</div>
+<div class="line">            math.pi,</div>
+<div class="line">            styleParameters.Overhang.HookLength,</div>
+<div class="line">            hookAngle</div>
+<div class="line">        )</div>
+<div class="line">        local overhang = <a class="code hl_struct" href="struct_rebar_overhang_parameters.html">RebarOverhangParameters</a>(overhangValues, hook)</div>
+<div class="line">        <span class="keywordflow">return</span> {{<a class="code hl_struct" href="struct_object_side_selector.html">ObjectSideSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga41bad51cda06d746b1c096bc71d230ae">WallSide</a>.Top), overhang}}</div>
+<div class="line">    <span class="keywordflow">else</span></div>
+<div class="line">        -- Если пользователь не будет создавать крюк</div>
+<div class="line">        local overhang = <a class="code hl_struct" href="struct_rebar_overhang_parameters.html">RebarOverhangParameters</a>(overhangValues)</div>
+<div class="line">        <span class="keywordflow">return</span> {{<a class="code hl_struct" href="struct_object_side_selector.html">ObjectSideSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga41bad51cda06d746b1c096bc71d230ae">WallSide</a>.Top), overhang}}</div>
+<div class="line">    end</div>
+<div class="line">end</div>
+<div class="ttc" id="agroup___selectors_html_ga41bad51cda06d746b1c096bc71d230ae"><div class="ttname"><a href="group___selectors.html#ga41bad51cda06d746b1c096bc71d230ae">WallSide</a></div><div class="ttdeci">WallSide</div><div class="ttdoc">Сторона стены.</div><div class="ttdef"><b>Определения</b> ObjectSide.h:21</div></div>
+<div class="ttc" id="astruct_object_side_selector_html"><div class="ttname"><a href="struct_object_side_selector.html">ObjectSideSelector</a></div><div class="ttdoc">Выбирает грани объекта, соответствующие указанной стороне.</div><div class="ttdef"><b>Определения</b> FaceSelector.h:52</div></div>
+<div class="ttc" id="astruct_rebar_hook_parameters_html"><div class="ttname"><a href="struct_rebar_hook_parameters.html">RebarHookParameters</a></div><div class="ttdoc">Параметры отгиба арматурного стержня.</div><div class="ttdef"><b>Определения</b> RebarHookParameters.h:21</div></div>
+<div class="ttc" id="astruct_rebar_overhang_parameters_html"><div class="ttname"><a href="struct_rebar_overhang_parameters.html">RebarOverhangParameters</a></div><div class="ttdoc">Параметры выпуска арматурного стержня.</div><div class="ttdef"><b>Определения</b> RebarOverhangParameters.h:20</div></div>
+</div><!-- fragment --><p>С помощью структуры <a class="el" href="struct_double_reinforcing_mesh_parameters.html" title="Параметры создания двух арматурных сеток. Передняя и задняя сетки определяются по направлению взгляда...">DoubleReinforcingMeshParameters</a> указываем параметры создания двух арматурных сеток:</p>
+<div class="fragment"><div class="line">function meshParameters(styleParameters)</div>
+<div class="line">    local longitudinalParams = rebarRowParameters(styleParameters.LongitudinalRebar)</div>
+<div class="line">    </div>
+<div class="line">    -- Передняя сетка (внутренняя, угол поворота крюка вокруг оси стержня 180°)</div>
+<div class="line">    local transFront = rebarRowParameters(styleParameters.TransverseRebar)</div>
+<div class="line">    transFront.OverhangRules = createOverhangRules(styleParameters, math.pi)</div>
+<div class="line">    </div>
+<div class="line">    -- Задняя сетка (наружная, угол поворота крюка вокруг оси стержня 0°)</div>
+<div class="line">    local transBack = rebarRowParameters(styleParameters.TransverseRebar)</div>
+<div class="line">    transBack.OverhangRules = createOverhangRules(styleParameters, 0)</div>
+<div class="line">    </div>
+<div class="line">    -- Сетки</div>
+<div class="line">    local frontMesh = <a class="code hl_struct" href="struct_reinforcing_mesh_parameters.html">ReinforcingMeshParameters</a>(longitudinalParams, transFront)</div>
+<div class="line">    local backMesh = <a class="code hl_struct" href="struct_reinforcing_mesh_parameters.html">ReinforcingMeshParameters</a>(longitudinalParams, transBack)</div>
+<div class="line">    </div>
+<div class="line">    -- C-образный хомут (длина = 1 для авто-подстройки)</div>
+<div class="line">    local cShaped = <a class="code hl_struct" href="struct_c_shaped_rebar_parameters.html">CShapedRebarParameters</a>(</div>
+<div class="line">        styleParameters.CShapedFixator.RebarStyleId,</div>
+<div class="line">        1,</div>
+<div class="line">        styleParameters.CShapedFixator.LegLength</div>
+<div class="line">    )</div>
+<div class="line">    </div>
+<div class="line">    -- Раскладка фиксаторов арматуры сетки с указанием количества пройденных ячеек между элементами.</div>
+<div class="line">    local layout = <a class="code hl_struct" href="struct_reinforcing_mesh_supports_cell_layout.html">ReinforcingMeshSupportsCellLayout</a>(</div>
+<div class="line">        styleParameters.CShapedFixator.HorizontalStep,</div>
+<div class="line">        styleParameters.CShapedFixator.VerticalStep</div>
+<div class="line">    )</div>
+<div class="line">    </div>
+<div class="line">    -- Если шахматный порядок включен, то учитывается смещение рядов фиксаторов арматуры.</div>
+<div class="line">    if styleParameters.CShapedFixator.UseChessOrder then</div>
+<div class="line">        layout.Displacements = {1, 0}</div>
+<div class="line">    end</div>
+<div class="line">    </div>
+<div class="line">    -- Фиксаторы</div>
+<div class="line">    local supports = <a class="code hl_struct" href="struct_reinforcing_mesh_supports_parameters.html">ReinforcingMeshSupportsParameters</a>(cShaped, layout)</div>
+<div class="line">    </div>
+<div class="line">    -- Две сетки с фиксаторами</div>
+<div class="line">    local doubleMesh = <a class="code hl_struct" href="struct_double_reinforcing_mesh_parameters.html">DoubleReinforcingMeshParameters</a>(frontMesh, backMesh)</div>
+<div class="line">    doubleMesh.<a class="code hl_variable" href="struct_double_reinforcing_mesh_parameters.html#a6aaedc0252502658523b9fbd07806dc9">Supports</a> = supports</div>
+<div class="line">    </div>
+<div class="line">    <span class="keywordflow">return</span> doubleMesh</div>
+<div class="line">end</div>
+<div class="ttc" id="astruct_c_shaped_rebar_parameters_html"><div class="ttname"><a href="struct_c_shaped_rebar_parameters.html">CShapedRebarParameters</a></div><div class="ttdoc">Параметры C-образной арматурной детали.</div><div class="ttdef"><b>Определения</b> CShapedRebarParameters.h:27</div></div>
+<div class="ttc" id="astruct_double_reinforcing_mesh_parameters_html"><div class="ttname"><a href="struct_double_reinforcing_mesh_parameters.html">DoubleReinforcingMeshParameters</a></div><div class="ttdoc">Параметры создания двух арматурных сеток. Передняя и задняя сетки определяются по направлению взгляда...</div><div class="ttdef"><b>Определения</b> DoubleReinforcingMeshParameters.h:29</div></div>
+<div class="ttc" id="astruct_double_reinforcing_mesh_parameters_html_a6aaedc0252502658523b9fbd07806dc9"><div class="ttname"><a href="struct_double_reinforcing_mesh_parameters.html#a6aaedc0252502658523b9fbd07806dc9">DoubleReinforcingMeshParameters::Supports</a></div><div class="ttdeci">ReinforcingMeshSupportsParameters Supports</div><div class="ttdoc">Параметры фиксаторов арматуры сетки.</div><div class="ttdef"><b>Определения</b> DoubleReinforcingMeshParameters.h:48</div></div>
+<div class="ttc" id="astruct_reinforcing_mesh_parameters_html"><div class="ttname"><a href="struct_reinforcing_mesh_parameters.html">ReinforcingMeshParameters</a></div><div class="ttdoc">Параметры сетки арматурных стержней.</div><div class="ttdef"><b>Определения</b> ReinforcingMeshParameters.h:22</div></div>
+<div class="ttc" id="astruct_reinforcing_mesh_supports_cell_layout_html"><div class="ttname"><a href="struct_reinforcing_mesh_supports_cell_layout.html">ReinforcingMeshSupportsCellLayout</a></div><div class="ttdoc">Раскладка фиксаторов арматуры сетки с указанием количества пройденных ячеек между элементами.</div><div class="ttdef"><b>Определения</b> ReinforcingMeshSupportsCellLayout.h:30</div></div>
+<div class="ttc" id="astruct_reinforcing_mesh_supports_parameters_html"><div class="ttname"><a href="struct_reinforcing_mesh_supports_parameters.html">ReinforcingMeshSupportsParameters</a></div><div class="ttdoc">Параметры фиксаторов арматурной сетки. Для фиксации вертикальных сеток между собой используются C-обр...</div><div class="ttdef"><b>Определения</b> ReinforcingMeshSupportsParameters.h:29</div></div>
+</div><!-- fragment --><p>С помощью функции CreateObjectReinforcement() создаём в объекте армирование с учетом защитных слоёв.</p>
+<div class="fragment"><div class="line">function CreateObjectReinforcement(<span class="keywordtype">object</span>, styleParameters)</div>
+<div class="line">    -- Защитные слои</div>
+<div class="line">    local clearCoverRules = {</div>
+<div class="line">        {<a class="code hl_struct" href="struct_object_side_selector.html">ObjectSideSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga41bad51cda06d746b1c096bc71d230ae">WallSide</a>.Front), styleParameters.ClearCover.ClearCoverInner},</div>
+<div class="line">        {<a class="code hl_struct" href="struct_object_side_selector.html">ObjectSideSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga41bad51cda06d746b1c096bc71d230ae">WallSide</a>.Back), styleParameters.ClearCover.ClearCoverOuter},</div>
+<div class="line">        {<a class="code hl_struct" href="struct_object_side_selector.html">ObjectSideSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga41bad51cda06d746b1c096bc71d230ae">WallSide</a>.Left), styleParameters.ClearCover.ClearCoverLeft},</div>
+<div class="line">        {<a class="code hl_struct" href="struct_object_side_selector.html">ObjectSideSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga41bad51cda06d746b1c096bc71d230ae">WallSide</a>.Right), styleParameters.ClearCover.ClearCoverRight},</div>
+<div class="line">        {<a class="code hl_struct" href="struct_object_side_selector.html">ObjectSideSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga41bad51cda06d746b1c096bc71d230ae">WallSide</a>.Top), styleParameters.ClearCover.ClearCoverTop},</div>
+<div class="line">        {<a class="code hl_struct" href="struct_object_side_selector.html">ObjectSideSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga41bad51cda06d746b1c096bc71d230ae">WallSide</a>.Bottom), styleParameters.ClearCover.ClearCoverBottom},</div>
+<div class="line">        -- Защитные слои для окон и дверей</div>
+<div class="line">        {<a class="code hl_struct" href="struct_voiding_selector.html">VoidingSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga271b779f842b0c9681579d6eb0f8605f">ModelObjectType</a>.Window), styleParameters.ClearCover.ClearCoverOpenings},</div>
+<div class="line">        {<a class="code hl_struct" href="struct_voiding_selector.html">VoidingSelector</a>(<a class="code hl_enumeration" href="group___selectors.html#ga271b779f842b0c9681579d6eb0f8605f">ModelObjectType</a>.Door), styleParameters.ClearCover.ClearCoverOpenings}</div>
+<div class="line">    }</div>
+<div class="line">    </div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="group___rebars.html#ga89a7ada177b7a955b3d1281aff3a0e28">CreateDoubleReinforcingMeshInBaseLayer</a>(</div>
+<div class="line">        <span class="keywordtype">object</span>, </div>
+<div class="line">        clearCoverRules,</div>
+<div class="line">        meshParameters(styleParameters)</div>
+<div class="line">    )</div>
+<div class="line">end</div>
+<div class="ttc" id="agroup___rebars_html_ga89a7ada177b7a955b3d1281aff3a0e28"><div class="ttname"><a href="group___rebars.html#ga89a7ada177b7a955b3d1281aff3a0e28">CreateDoubleReinforcingMeshInBaseLayer</a></div><div class="ttdeci">ReinforcementContainer CreateDoubleReinforcingMeshInBaseLayer(Entity object, table clearCoverRules, DoubleReinforcingMeshParameters meshParameters, EdgeReinforcementParameters oEdgeReinfParameters, double oFrontOffset, double oBackOffset)</div><div class="ttdoc">Создает двойную арматурную сетку в слое основы объекта. На текущий момент поддерживаются Стены и Пере...</div></div>
+<div class="ttc" id="agroup___selectors_html_ga271b779f842b0c9681579d6eb0f8605f"><div class="ttname"><a href="group___selectors.html#ga271b779f842b0c9681579d6eb0f8605f">ModelObjectType</a></div><div class="ttdeci">ModelObjectType</div><div class="ttdoc">Типы объектов.</div><div class="ttdef"><b>Определения</b> ModelObjectType.h:29</div></div>
+<div class="ttc" id="astruct_voiding_selector_html"><div class="ttname"><a href="struct_voiding_selector.html">VoidingSelector</a></div><div class="ttdoc">Выбирает грани объекта, которые образованы при пересечении с другим объектом.</div><div class="ttdef"><b>Определения</b> FaceSelector.h:24</div></div>
+</div><!-- fragment --><p>Полный пример шаблона стиля смотрите по <a href="https://github.com/RengaSoftware/StyleTemplateSamples/blob/master/WallDoubleMeshWithVerticalOverhangs/WallDoubleMeshWithVerticalOverhangs.lua">ссылке</a>. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen-->
+<!--BEGIN FOOTER-->
+<div id="nav-path" class="navpath">
+    <ul>
+      <li class="footer"><a href="https://help.rengabim.com/" target="blank">Renga</a> | <a href="https://github.com/RengaSoftware" target="blank">Renga Software on GitHub</a> | <a href="doxygen_crawl.html">Generated by </a><a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"></a> 1.16.1 </li>
+    </ul>
+</div>
+<!--END FOOTER-->
+<!-- end header part -->

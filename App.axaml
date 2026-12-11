@@ -1,0 +1,17 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="using:RengaStdlEditor.Converters"
+             xmlns:theme3D="clr-namespace:Eremex.AvaloniaUI.Themes.Controls3D;assembly=Eremex.Avalonia.Controls3D"
+             x:Class="RengaStdlEditor.App"
+             RequestedThemeVariant="Light">
+    <Application.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+        <conv:DoubleToDecimalConverter x:Key="DoubleToDecimal"/>
+    </Application.Resources>
+
+    <Application.Styles>
+        <Fluent2Theme />
+        <theme3D:Controls3DTheme />
+        <StyleInclude Source="avares://RengaStdlEditor/Styles/AppStyles.axaml"/>
+    </Application.Styles>
+</Application>
